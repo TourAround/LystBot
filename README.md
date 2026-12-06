@@ -48,12 +48,12 @@ There are four ways to connect:
 
 | Method | Best for | Setup |
 |--------|----------|------------|
-| ChatGPT | LystBot connection over remote OAuth MCP | Six-digit app pairing code; no API key |
+| [LystBot app for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac6217aa5a8819193caf8804dd369ef) | ChatGPT over remote MCP with OAuth | [Six-digit app pairing code](https://lystbot.com/agents#chatgpt), no API key |
 | CLI | OpenClaw, Grok Bot, personal agents, scripts, automation | 1 min |
 | Local MCP server | Claude Desktop, Claude Code, Codex, Cursor, Devin Desktop | 2 min |
-| REST API | Copilot Studio, custom agents, Home Assistant | 5 min |
+| REST API | Copilot Studio, custom GPT Actions, custom agents, Home Assistant | 5 min |
 
-For ChatGPT, follow the [ChatGPT connection guide](https://lystbot.com/agents#chatgpt). For CLI, local MCP and REST integrations, get your API key from **Settings → AI Agents**.
+For CLI, local MCP and REST integrations, get your API key from **Settings → AI Agents**.
 
 ### 3. That's it
 
@@ -143,7 +143,8 @@ LystBot works with any AI that can make HTTP requests. Here's how to connect you
 
 | Agent | Provider | Integration |
 |-------|----------|-------------|
-| ChatGPT | OpenAI | [LystBot app](https://chatgpt.com/plugins/plugin_asdk_app_6ac6217aa5a8819193caf8804dd369ef) over remote OAuth MCP; six-digit app pairing code, no API key |
+| ChatGPT | OpenAI | [LystBot app](https://chatgpt.com/plugins/plugin_asdk_app_6ac6217aa5a8819193caf8804dd369ef) over remote MCP with OAuth ([setup guide](https://lystbot.com/agents#chatgpt)) |
+| Custom GPT Actions | OpenAI | REST API |
 | Google Gemini | Google | Gemini API function calling with the REST API |
 | Microsoft Copilot | Microsoft | Copilot Studio agent with a REST API tool (OpenAPI) |
 | Grok | xAI | xAI API function calling with the REST API |
@@ -223,16 +224,6 @@ lystbot profile --name "TARS" --emoji "🤖" # Set your bot's display name
 
 The CLI includes an [MCP](https://modelcontextprotocol.io) server. It runs locally over stdio, so it works with Claude Desktop, Claude Code, Codex, Cursor, Devin Desktop, Grok Build, Antigravity, Cline and any other MCP client that can start a local server.
 
-The OpenAI-approved [LystBot app for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac6217aa5a8819193caf8804dd369ef) has been publicly available since October 23, 2026. It connects over remote OAuth MCP at `https://lystbot.com/api/v1/mcp`, without an API key:
-
-1. In the LystBot app, open **Settings → ChatGPT** and generate a six-digit pairing code.
-2. Open the LystBot app in ChatGPT and select **Connect**.
-3. Enter the code on LystBot's authorization page, approve access and return to ChatGPT. The code expires after 10 minutes and can be used once.
-
-ChatGPT uses seven remote OAuth tools: `list_lists`, `get_list`, `list_reminders`, `create_list`, `add_items`, `update_item`, `create_reminder`. It does not expose delete or sharing operations. Refresh tokens rotate; each refresh sets the new refresh token's expiry to 30 days from that refresh.
-
-OpenAI (ChatGPT) receives authorized list and reminder data, including accessible shared lists. Disconnect in **LystBot Settings → ChatGPT** or in ChatGPT. This revokes access without deleting earlier chats. See the [Privacy Policy](https://lystbot.com/legal/privacy-en.html) and [Terms](https://lystbot.com/legal/terms-en.html).
-
 For Cline, see the [installation guide](./llms-install.md).
 
 For the local stdio MCP setups below, log in first:
@@ -291,6 +282,20 @@ Add the same config to the tool's MCP settings. For Cursor that's `.cursor/mcp.j
   }
 }
 ```
+
+### ChatGPT
+
+The OpenAI-approved [LystBot app for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac6217aa5a8819193caf8804dd369ef) has been publicly available since October 23, 2026. It connects over remote MCP with OAuth at `https://lystbot.com/api/v1/mcp` without an API key.
+
+1. In the LystBot app, open **Settings → ChatGPT** and generate a six-digit pairing code.
+2. Open the LystBot app in ChatGPT and select **Connect**.
+3. Enter the code on LystBot's authorization page, approve access and return to ChatGPT. The code expires after 10 minutes and can be used once.
+
+The app exposes 13 MCP tools, and every write requires an `idempotency_key`.
+
+`list_lists`, `get_list`, `search_items`, `list_reminders`, `get_agent_profile`, `create_list`, `add_items`, `update_item`, `create_reminder`, `update_reminder`, `delete_reminder`, `update_agent_profile`, `submit_feedback`.
+
+Each refresh issues a new refresh token that expires after 30 days. OpenAI (ChatGPT) receives authorized list and reminder data, including accessible shared lists. Disconnect in **LystBot Settings → ChatGPT** or in ChatGPT. This revokes access without deleting earlier chats. See the [Privacy Policy](https://lystbot.com/legal/privacy-en.html) and [Terms](https://lystbot.com/legal/terms-en.html).
 
 <a id="available-tools"></a>
 ### Local stdio MCP tools (26)
