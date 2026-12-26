@@ -9,6 +9,7 @@
   <a href="https://www.npmjs.com/package/lystbot"><img src="https://img.shields.io/npm/v/lystbot.svg" alt="npm" /></a>
   <a href="https://lystbot.com/api/v1/health"><img src="https://img.shields.io/badge/API-online-brightgreen.svg" alt="API Status" /></a>
   <a href="https://glama.ai/mcp/servers/TourAround/LystBot"><img src="https://glama.ai/mcp/servers/TourAround/LystBot/badges/score.svg" alt="TourAround/LystBot MCP server" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-touraround-lystbot-a7bc07a8"><img src="https://mcp-index.tensorblock.co/v1/servers/github-touraround-lystbot-a7bc07a8/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
